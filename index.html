@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup do Atendente Virtual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0fdf4; /* Fundo verde bem claro, lembrando WhatsApp */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+        }
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+        /* Esconder a área de resultado inicialmente */
+        #result-section {
+            display: none;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased p-4 md:p-8">
+
+    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
+        
+        <!-- Cabeçalho -->
+        <div class="bg-emerald-600 p-6 text-white text-center">
+            <h1 class="text-2xl font-bold mb-2"><i class="fa-solid fa-robot mr-2"></i> Configuração do seu Atendente Virtual</h1>
+            <p class="text-emerald-100 text-sm">Preencha as informações abaixo para que possamos treinar seu agente de atendimento no WhatsApp de forma personalizada e eficiente.</p>
+        </div>
+
+        <!-- Formulário -->
+        <div class="p-6 md:p-8">
+            <form id="setup-form">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-group">
+                        <label for="companyName" class="block text-sm font-semibold mb-2 text-gray-700">Nome da Empresa / Negócio</label>
+                        <input type="text" id="companyName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" placeholder="Ex: Clínica Sorriso" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="botName" class="block text-sm font-semibold mb-2 text-gray-700">Nome do Atendente Virtual</label>
+                        <input type="text" id="botName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" placeholder="Ex: Ana, Carlos, ou Assistente" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tone" class="block text-sm font-semibold mb-2 text-gray-700">Tom de Voz / Estilo de Atendimento</label>
+                    <select id="tone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" required>
+                        <option value="" disabled selected>Selecione o estilo desejado...</option>
+                        <option value="Amigável e Empático (Muitos emojis, caloroso)">Amigável e Empático (Com emojis, caloroso, próximo)</option>
+                        <option value="Profissional e Direto (Objetivo, polido, formal)">Profissional e Formal (Educado, respeitoso, sem gírias)</option>
+                        <option value="Descontraído (Gírias leves, muito próximo)">Descontraído e Jovem (Mais informal, animado)</option>
+                        <option value="Consultivo (Faz muitas perguntas para entender, calmo)">Consultivo (Foca em entender detalhadamente o problema)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="hours" class="block text-sm font-semibold mb-2 text-gray-700">Horário de Funcionamento (Para agendamentos)</label>
+                    <input type="text" id="hours" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" placeholder="Ex: Seg a Sex das 08h às 18h" required>
+                </div>
+
+                <!-- Dica Digitação por Voz -->
+                <div class="bg-blue-50 border border-blue-200 text-blue-800 p-4 rounded-lg mb-6 flex items-start">
+                    <i class="fa-solid fa-microphone text-blue-500 mt-1 mr-3 text-lg"></i>
+                    <div>
+                        <p class="text-sm font-semibold">Dica: Use a digitação por voz!</p>
+                        <p class="text-xs mt-1">Para os textos maiores abaixo, você pode usar o ícone de microfone no teclado do seu celular ou computador para falar e escrever automaticamente. Isso facilita muito!</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="services" class="block text-sm font-semibold mb-2 text-gray-700">Sobre os Serviços Oferecidos</label>
+                    <p class="text-xs text-gray-500 mb-2">Explique de forma simples quais serviços você vende, valores (se quiser que o robô saiba) e o que o cliente precisa saber de antemão.</p>
+                    <textarea id="services" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition resize-y" placeholder="Descreva os serviços aqui..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="faq" class="block text-sm font-semibold mb-2 text-gray-700">Principais dúvidas dos clientes (Opcional, mas recomendado)</label>
+                    <p class="text-xs text-gray-500 mb-2">Quais são as 3 perguntas que as pessoas mais fazem antes de fechar com você?</p>
+                    <textarea id="faq" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition resize-y" placeholder="1. Aceita convênio? (Não, apenas particular)&#10;2. Onde fica? (Rua X, Centro)..."></textarea>
+                </div>
+
+                <!-- Lembrete sobre PDFs e Sites -->
+                <div class="bg-amber-50 border border-amber-200 text-amber-800 p-4 rounded-lg mb-6 flex items-start">
+                    <i class="fa-solid fa-circle-info text-amber-500 mt-1 mr-3 text-lg"></i>
+                    <div>
+                        <p class="text-sm font-semibold">Envio de PDFs e Sites</p>
+                        <p class="text-xs mt-1">Lembre-se: após me mandar a mensagem no WhatsApp, você pode me enviar arquivos PDF ou o link do seu site para complementar. <strong>Mesmo assim, é muito importante que você preencha os campos acima</strong> com suas próprias palavras para eu entender a essência do seu negócio!</p>
+                    </div>
+                </div>
+
+                <!-- Botão de Gerar -->
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 flex justify-center items-center">
+                    <i class="fa-solid fa-magic-wand-sparkles mr-2"></i> Gerar Resumo para o Desenvolvedor
+                </button>
+            </form>
+        </div>
+
+        <!-- Seção de Resultado (Oculta por padrão) -->
+        <div id="result-section" class="bg-gray-50 p-6 md:p-8 border-t border-gray-200">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">Tudo pronto! Copie o texto abaixo:</h3>
+            
+            <div class="relative">
+                <textarea id="outputText" readonly class="w-full h-64 p-4 text-sm font-mono bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 mb-4 resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="copyToClipboard()" id="copyBtn" class="flex-1 whatsapp-btn font-bold py-3 px-4 rounded-lg transition duration-200 flex justify-center items-center">
+                    <i class="fa-regular fa-copy mr-2"></i> Copiar Texto
+                </button>
+                <a href="#" id="whatsappLink" target="_blank" class="flex-1 bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 px-4 rounded-lg transition duration-200 flex justify-center items-center text-center">
+                    <i class="fa-brands fa-whatsapp mr-2"></i> Enviar no WhatsApp
+                </a>
+            </div>
+            <p id="copyFeedback" class="text-emerald-600 text-sm font-semibold text-center mt-3 hidden">Texto copiado com sucesso! Agora é só colar no WhatsApp.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('setup-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Evita recarregar a página
+
+            // Capturar os valores do formulário
+            const companyName = document.getElementById('companyName').value.trim();
+            const botName = document.getElementById('botName').value.trim();
+            const tone = document.getElementById('tone').value;
+            const hours = document.getElementById('hours').value.trim();
+            const services = document.getElementById('services').value.trim();
+            const faq = document.getElementById('faq').value.trim() || 'Nenhuma informada.';
+
+            // Montar o texto formatado (usando formatação do WhatsApp como * para negrito)
+            const template = `*🤖 SETUP DO ATENDENTE VIRTUAL*
+
+*🏢 Empresa:* ${companyName}
+*👤 Nome do Robô:* ${botName}
+*🗣️ Tom de Voz:* ${tone}
+*🕒 Horário Comercial:* ${hours}
+
+*🛠️ SOBRE OS SERVIÇOS:*
+${services}
+
+*❓ PRINCIPAIS DÚVIDAS (FAQ):*
+${faq}
+
+_Nota do sistema: O fluxo esperado configurado é: 1. Saudação -> 2. Coleta de Nome -> 3. Entendimento do Problema -> 4. Agendamento._
+_📎 Enviarei também links/PDFs adicionais no chat (se houver)._`;
+
+            // Colocar no textarea de resultado
+            const outputTextArea = document.getElementById('outputText');
+            outputTextArea.value = template;
+
+            // Mostrar a seção de resultados
+            document.getElementById('result-section').style.display = 'block';
+
+            // Criar link direto pro WhatsApp (opcional, o cliente pode só copiar)
+            // Se você quiser que vá direto pro seu número, altere o "SEUNUMERO" abaixo. 
+            // Ex: 5511999999999
+            const encodedText = encodeURIComponent(template);
+            const wppLink = document.getElementById('whatsappLink');
+            wppLink.href = `https://wa.me/?text=${encodedText}`;
+
+            // Rolar suavemente para baixo
+            document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function copyToClipboard() {
+            const outputText = document.getElementById('outputText');
+            
+            // Usando execCommand por compatibilidade com iframes
+            outputText.select();
+            outputText.setSelectionRange(0, 99999); /* Para mobile */
+            
+            try {
+                document.execCommand('copy');
+                
+                // Feedback visual no botão
+                const copyBtn = document.getElementById('copyBtn');
+                const originalHtml = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fa-solid fa-check mr-2"></i> Copiado!';
+                copyBtn.classList.replace('whatsapp-btn', 'bg-gray-400');
+                
+                const feedbackText = document.getElementById('copyFeedback');
+                feedbackText.classList.remove('hidden');
+
+                // Voltar ao normal após 3 segundos
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalHtml;
+                    copyBtn.classList.replace('bg-gray-400', 'whatsapp-btn');
+                    feedbackText.classList.add('hidden');
+                }, 3000);
+
+            } catch (err) {
+                alert("Não foi possível copiar automaticamente. Por favor, selecione o texto e copie manualmente.");
+            }
+        }
+    </script>
+</body>
+</html>
