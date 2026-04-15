@@ -3,16 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Setup do Atendente Virtual</title>
+    <title>Treinamento do Novo Atendente</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         body {
-            background-color: #f0fdf4; /* Fundo verde bem claro, lembrando WhatsApp */
+            background-color: #f0fdf4;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
-        .form-group {
+        .form-section {
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
             margin-bottom: 1.5rem;
+            border: 1px solid #e5e7eb;
         }
         .whatsapp-btn {
             background-color: #25D366;
@@ -21,7 +25,6 @@
         .whatsapp-btn:hover {
             background-color: #128C7E;
         }
-        /* Esconder a área de resultado inicialmente */
         #result-section {
             display: none;
         }
@@ -29,178 +32,269 @@
 </head>
 <body class="text-gray-800 antialiased p-4 md:p-8">
 
-    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
         
         <!-- Cabeçalho -->
-        <div class="bg-emerald-600 p-6 text-white text-center">
-            <h1 class="text-2xl font-bold mb-2"><i class="fa-solid fa-robot mr-2"></i> Configuração do seu Atendente Virtual</h1>
-            <p class="text-emerald-100 text-sm">Preencha as informações abaixo para que possamos treinar seu agente de atendimento no WhatsApp de forma personalizada e eficiente.</p>
+        <div class="bg-emerald-600 p-8 text-white text-center">
+            <h1 class="text-3xl font-bold mb-3"><i class="fa-solid fa-graduation-cap mr-2"></i> Treinando seu Novo Atendente</h1>
+            <p class="text-emerald-100 text-base max-w-2xl mx-auto">Imagine que hoje é o primeiro dia de trabalho do seu novo funcionário. Responda às perguntas abaixo exatamente como você explicaria as coisas para ele.</p>
         </div>
 
         <!-- Formulário -->
-        <div class="p-6 md:p-8">
+        <div class="p-6 md:p-8 bg-gray-50">
             <form id="setup-form">
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="form-group">
-                        <label for="companyName" class="block text-sm font-semibold mb-2 text-gray-700">Nome da Empresa / Negócio</label>
-                        <input type="text" id="companyName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" placeholder="Ex: Clínica Sorriso" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="botName" class="block text-sm font-semibold mb-2 text-gray-700">Nome do Atendente Virtual</label>
-                        <input type="text" id="botName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" placeholder="Ex: Ana, Carlos, ou Assistente" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="tone" class="block text-sm font-semibold mb-2 text-gray-700">Tom de Voz / Estilo de Atendimento</label>
-                    <select id="tone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" required>
-                        <option value="" disabled selected>Selecione o estilo desejado...</option>
-                        <option value="Amigável e Empático (Muitos emojis, caloroso)">Amigável e Empático (Com emojis, caloroso, próximo)</option>
-                        <option value="Profissional e Direto (Objetivo, polido, formal)">Profissional e Formal (Educado, respeitoso, sem gírias)</option>
-                        <option value="Descontraído (Gírias leves, muito próximo)">Descontraído e Jovem (Mais informal, animado)</option>
-                        <option value="Consultivo (Faz muitas perguntas para entender, calmo)">Consultivo (Foca em entender detalhadamente o problema)</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="hours" class="block text-sm font-semibold mb-2 text-gray-700">Horário de Funcionamento (Para agendamentos)</label>
-                    <input type="text" id="hours" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" placeholder="Ex: Seg a Sex das 08h às 18h" required>
-                </div>
-
                 <!-- Dica Digitação por Voz -->
-                <div class="bg-blue-50 border border-blue-200 text-blue-800 p-4 rounded-lg mb-6 flex items-start">
-                    <i class="fa-solid fa-microphone text-blue-500 mt-1 mr-3 text-lg"></i>
+                <div class="bg-blue-50 border border-blue-200 text-blue-800 p-4 rounded-lg mb-6 flex items-start shadow-sm">
+                    <i class="fa-solid fa-microphone text-blue-500 mt-1 mr-3 text-xl"></i>
                     <div>
-                        <p class="text-sm font-semibold">Dica: Use a digitação por voz!</p>
-                        <p class="text-xs mt-1">Para os textos maiores abaixo, você pode usar o ícone de microfone no teclado do seu celular ou computador para falar e escrever automaticamente. Isso facilita muito!</p>
+                        <p class="text-sm font-bold uppercase tracking-wide">Dica de Ouro: Use a digitação por voz!</p>
+                        <p class="text-sm mt-1">Nos campos maiores, clique no ícone de <strong>microfone do teclado do seu celular</strong> e apenas fale. O celular escreve para você. É muito mais rápido e suas respostas ficarão mais completas!</p>
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="services" class="block text-sm font-semibold mb-2 text-gray-700">Sobre os Serviços Oferecidos</label>
-                    <p class="text-xs text-gray-500 mb-2">Explique de forma simples quais serviços você vende, valores (se quiser que o robô saiba) e o que o cliente precisa saber de antemão.</p>
-                    <textarea id="services" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition resize-y" placeholder="Descreva os serviços aqui..." required></textarea>
+                <!-- SEÇÃO 1: O Básico -->
+                <div class="form-section shadow-sm">
+                    <h2 class="text-xl font-bold text-emerald-700 mb-4 border-b pb-2"><i class="fa-solid fa-id-card mr-2"></i> 1. Identidade e Comportamento</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                        <div>
+                            <label for="companyName" class="block text-sm font-semibold mb-2 text-gray-700">Qual o nome da sua empresa?</label>
+                            <input type="text" id="companyName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                        </div>
+                        <div>
+                            <label for="botName" class="block text-sm font-semibold mb-2 text-gray-700">Como o atendente deve se chamar?</label>
+                            <input type="text" id="botName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Ex: Lucas, Assistente Virtual" required>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                        <div>
+                            <label for="tone" class="block text-sm font-semibold mb-2 text-gray-700">Como ele deve tratar os clientes?</label>
+                            <select id="tone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                                <option value="" disabled selected>Escolha o tom...</option>
+                                <option value="Amigável e Caloroso">Amigável e Caloroso (Usa emojis, bem próximo)</option>
+                                <option value="Profissional e Formal">Profissional e Formal (Direto, educado, sem gírias)</option>
+                                <option value="Descontraído">Descontraído e Jovem (Super informal, animado)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="hours" class="block text-sm font-semibold mb-2 text-gray-700">Qual o horário de atendimento?</label>
+                            <input type="text" id="hours" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Ex: Seg a Sex das 08h às 18h" required>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="faq" class="block text-sm font-semibold mb-2 text-gray-700">Principais dúvidas dos clientes (Opcional, mas recomendado)</label>
-                    <p class="text-xs text-gray-500 mb-2">Quais são as 3 perguntas que as pessoas mais fazem antes de fechar com você?</p>
-                    <textarea id="faq" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition resize-y" placeholder="1. Aceita convênio? (Não, apenas particular)&#10;2. Onde fica? (Rua X, Centro)..."></textarea>
+                <!-- SEÇÃO 2: Base de Conhecimento do Negócio (Aprofundado) -->
+                <div class="form-section shadow-sm">
+                    <h2 class="text-xl font-bold text-emerald-700 mb-4 border-b pb-2"><i class="fa-solid fa-book-open mr-2"></i> 2. Base de Conhecimento do Negócio</h2>
+                    <p class="text-sm text-gray-500 mb-6">Esta é a parte mais importante. Detalhe bem para que o robô saiba explicar sua empresa aos clientes.</p>
+
+                    <div class="mb-5">
+                        <label for="apresentacao" class="block text-sm font-semibold mb-1 text-gray-700">Apresentação: O que vocês fazem?</label>
+                        <p class="text-xs text-gray-400 mb-2">Se um cliente perguntar "Do que se trata a empresa?", como o robô deve responder de forma clara e atrativa?</p>
+                        <textarea id="apresentacao" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none resize-y" required></textarea>
+                    </div>
+
+                    <div class="mb-5">
+                        <label for="catalogo" class="block text-sm font-semibold mb-1 text-gray-700">Catálogo: Quais são os principais produtos ou serviços?</label>
+                        <p class="text-xs text-gray-400 mb-2">Liste o que vocês oferecem. Se tiver preços médios ou fixos, informe aqui. Se for sob orçamento, explique como funciona para orçar.</p>
+                        <textarea id="catalogo" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none resize-y" required></textarea>
+                    </div>
+
+                    <div class="mb-5">
+                        <label for="diferenciais" class="block text-sm font-semibold mb-1 text-gray-700">Diferenciais: Por que o cliente deve escolher vocês?</label>
+                        <p class="text-xs text-gray-400 mb-2">O que faz o seu serviço/produto ser especial? (Ex: Qualidade dos materiais, anos de experiência, atendimento rápido, garantia).</p>
+                        <textarea id="diferenciais" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none resize-y" required></textarea>
+                    </div>
+
+                    <div class="mb-2">
+                        <label for="operacao" class="block text-sm font-semibold mb-1 text-gray-700">Operação: Prazos, Regiões e Limitações.</label>
+                        <p class="text-xs text-gray-400 mb-2">Qual o tempo médio de entrega ou execução? Quais regiões vocês atendem? Tem pedido mínimo ou alguma restrição importante?</p>
+                        <textarea id="operacao" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none resize-y" required></textarea>
+                    </div>
                 </div>
 
-                <!-- Lembrete sobre PDFs e Sites -->
-                <div class="bg-amber-50 border border-amber-200 text-amber-800 p-4 rounded-lg mb-6 flex items-start">
-                    <i class="fa-solid fa-circle-info text-amber-500 mt-1 mr-3 text-lg"></i>
+                <!-- SEÇÃO 3: FAQ Dinâmico -->
+                <div class="form-section shadow-sm">
+                    <h2 class="text-xl font-bold text-emerald-700 mb-4 border-b pb-2"><i class="fa-solid fa-comments mr-2"></i> 3. Simulando o Atendimento (Perguntas Frequentes)</h2>
+                    <p class="text-sm text-gray-500 mb-6">Escreva o que o cliente costuma perguntar e a <strong>resposta exata</strong> que o robô deve dar.</p>
+
+                    <div id="faq-container">
+                        <!-- FAQ Item 1 -->
+                        <div class="faq-item bg-gray-50 p-4 border border-gray-200 rounded-lg mb-4">
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Se o cliente perguntar algo como:</label>
+                                <input type="text" class="faq-question w-full px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Ex: Vocês têm pronta entrega?" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-emerald-600 uppercase mb-1">O robô deve responder exatamente isso:</label>
+                                <textarea rows="2" class="faq-answer w-full px-3 py-2 border border-emerald-200 rounded text-sm focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Ex: Não trabalhamos com pronta entrega. Nossos produtos são feitos sob encomenda para garantir a melhor qualidade." required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="addFaq()" class="text-emerald-600 font-semibold text-sm hover:text-emerald-800 flex items-center mt-2">
+                        <i class="fa-solid fa-plus-circle mr-1"></i> Adicionar outra dúvida comum
+                    </button>
+                </div>
+
+                <!-- SEÇÃO 4: Limites -->
+                <div class="form-section shadow-sm mb-6">
+                    <h2 class="text-xl font-bold text-emerald-700 mb-4 border-b pb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i> 4. Limites do Robô</h2>
                     <div>
-                        <p class="text-sm font-semibold">Envio de PDFs e Sites</p>
-                        <p class="text-xs mt-1">Lembre-se: após me mandar a mensagem no WhatsApp, você pode me enviar arquivos PDF ou o link do seu site para complementar. <strong>Mesmo assim, é muito importante que você preencha os campos acima</strong> com suas próprias palavras para eu entender a essência do seu negócio!</p>
+                        <label for="fallback" class="block text-sm font-semibold mb-2 text-gray-700">Se o cliente fizer uma pergunta que o robô não sabe responder, o que ele deve fazer?</label>
+                        <textarea id="fallback" rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none resize-y" placeholder="Ex: Dizer que vai verificar com a equipe técnica e pedir para aguardar um momento." required></textarea>
+                    </div>
+                </div>
+
+                <!-- Lembrete -->
+                <div class="bg-amber-50 border border-amber-200 text-amber-800 p-4 rounded-lg mb-8 flex items-start shadow-sm">
+                    <i class="fa-solid fa-circle-info text-amber-500 mt-1 mr-3 text-xl"></i>
+                    <div>
+                        <p class="text-sm font-bold">Documentos Adicionais</p>
+                        <p class="text-xs mt-1">Lembre-se: após gerar e me enviar o texto abaixo, você pode me mandar no WhatsApp PDFs, cardápios ou o link do seu site. O robô vai ler tudo para ficar ainda mais inteligente!</p>
                     </div>
                 </div>
 
                 <!-- Botão de Gerar -->
-                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 flex justify-center items-center">
-                    <i class="fa-solid fa-magic-wand-sparkles mr-2"></i> Gerar Resumo para o Desenvolvedor
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 shadow-lg text-white font-bold py-4 px-4 rounded-xl transition duration-200 flex justify-center items-center text-lg uppercase tracking-wide">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Finalizar Treinamento
                 </button>
             </form>
         </div>
 
-        <!-- Seção de Resultado (Oculta por padrão) -->
-        <div id="result-section" class="bg-gray-50 p-6 md:p-8 border-t border-gray-200">
-            <h3 class="text-lg font-bold text-gray-800 mb-4">Tudo pronto! Copie o texto abaixo:</h3>
+        <!-- Seção de Resultado -->
+        <div id="result-section" class="bg-gray-800 p-6 md:p-8 border-t border-gray-700 text-white">
+            <h3 class="text-xl font-bold text-emerald-400 mb-4"><i class="fa-solid fa-check-circle mr-2"></i> Treinamento Concluído!</h3>
+            <p class="text-sm text-gray-300 mb-4">Copie o texto abaixo e cole na nossa conversa do WhatsApp.</p>
             
             <div class="relative">
-                <textarea id="outputText" readonly class="w-full h-64 p-4 text-sm font-mono bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 mb-4 resize-none"></textarea>
+                <textarea id="outputText" readonly class="w-full h-80 p-4 text-sm font-mono bg-gray-900 text-emerald-300 border border-gray-600 rounded-lg focus:outline-none mb-4 resize-none"></textarea>
             </div>
 
-            <div class="flex flex-col sm:flex-row gap-3">
-                <button onclick="copyToClipboard()" id="copyBtn" class="flex-1 whatsapp-btn font-bold py-3 px-4 rounded-lg transition duration-200 flex justify-center items-center">
-                    <i class="fa-regular fa-copy mr-2"></i> Copiar Texto
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button onclick="copyToClipboard()" id="copyBtn" class="flex-1 whatsapp-btn font-bold py-3 px-4 rounded-lg transition duration-200 flex justify-center items-center shadow-lg text-lg">
+                    <i class="fa-regular fa-copy mr-2"></i> Copiar e Enviar
                 </button>
-                <a href="#" id="whatsappLink" target="_blank" class="flex-1 bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 px-4 rounded-lg transition duration-200 flex justify-center items-center text-center">
-                    <i class="fa-brands fa-whatsapp mr-2"></i> Enviar no WhatsApp
-                </a>
             </div>
-            <p id="copyFeedback" class="text-emerald-600 text-sm font-semibold text-center mt-3 hidden">Texto copiado com sucesso! Agora é só colar no WhatsApp.</p>
+            <p id="copyFeedback" class="text-emerald-400 text-sm font-semibold text-center mt-3 hidden">Texto copiado! Vá para o WhatsApp e cole.</p>
         </div>
     </div>
 
     <script>
-        document.getElementById('setup-form').addEventListener('submit', function(e) {
-            e.preventDefault(); // Evita recarregar a página
+        // Função para adicionar novos campos de FAQ
+        function addFaq() {
+            const container = document.getElementById('faq-container');
+            const newFaq = document.createElement('div');
+            newFaq.className = 'faq-item bg-gray-50 p-4 border border-gray-200 rounded-lg mb-4 relative';
+            newFaq.innerHTML = `
+                <button type="button" onclick="this.parentElement.remove()" class="absolute top-2 right-2 text-red-400 hover:text-red-600" title="Remover pergunta">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+                <div class="mb-3">
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Se o cliente perguntar algo como:</label>
+                    <input type="text" class="faq-question w-full px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Nova pergunta...">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-emerald-600 uppercase mb-1">O robô deve responder exatamente isso:</label>
+                    <textarea rows="2" class="faq-answer w-full px-3 py-2 border border-emerald-200 rounded text-sm focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="A resposta exata..."></textarea>
+                </div>
+            `;
+            container.appendChild(newFaq);
+        }
 
-            // Capturar os valores do formulário
+        // Submissão do formulário
+        document.getElementById('setup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Dados Básicos
             const companyName = document.getElementById('companyName').value.trim();
             const botName = document.getElementById('botName').value.trim();
             const tone = document.getElementById('tone').value;
             const hours = document.getElementById('hours').value.trim();
-            const services = document.getElementById('services').value.trim();
-            const faq = document.getElementById('faq').value.trim() || 'Nenhuma informada.';
+            
+            // Base de Conhecimento
+            const apresentacao = document.getElementById('apresentacao').value.trim();
+            const catalogo = document.getElementById('catalogo').value.trim();
+            const diferenciais = document.getElementById('diferenciais').value.trim();
+            const operacao = document.getElementById('operacao').value.trim();
+            
+            // Limites
+            const fallback = document.getElementById('fallback').value.trim();
 
-            // Montar o texto formatado (usando formatação do WhatsApp como * para negrito)
-            const template = `*🤖 SETUP DO ATENDENTE VIRTUAL*
+            // FAQ Dinâmico
+            let faqText = "";
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach((item) => {
+                const q = item.querySelector('.faq-question').value.trim();
+                const a = item.querySelector('.faq-answer').value.trim();
+                if (q && a) {
+                    faqText += `\n*P:* ${q}\n*R:* ${a}\n`;
+                }
+            });
+            if (faqText === "") faqText = "\nNenhuma FAQ específica cadastrada.";
+
+            // Template Final Formatado
+            const template = `*🧠 MANUAL DO NOVO ATENDENTE*
 
 *🏢 Empresa:* ${companyName}
 *👤 Nome do Robô:* ${botName}
-*🗣️ Tom de Voz:* ${tone}
-*🕒 Horário Comercial:* ${hours}
+*🗣️ Personalidade:* ${tone}
+*🕒 Horário de Atendimento:* ${hours}
 
-*🛠️ SOBRE OS SERVIÇOS:*
-${services}
+*📖 BASE DE CONHECIMENTO DO NEGÓCIO:*
 
-*❓ PRINCIPAIS DÚVIDAS (FAQ):*
-${faq}
+*1️⃣ O que fazemos (Apresentação):*
+${apresentacao}
 
-_Nota do sistema: O fluxo esperado configurado é: 1. Saudação -> 2. Coleta de Nome -> 3. Entendimento do Problema -> 4. Agendamento._
-_📎 Enviarei também links/PDFs adicionais no chat (se houver)._`;
+*2️⃣ Nossos Produtos/Serviços (Catálogo):*
+${catalogo}
 
-            // Colocar no textarea de resultado
+*3️⃣ Nossos Diferenciais:*
+${diferenciais}
+
+*4️⃣ Como Operamos (Prazos, Regiões, Limites):*
+${operacao}
+
+*💬 SIMULAÇÃO DE ATENDIMENTO (FAQ):*${faqText}
+
+*🚧 SE NÃO SOUBER RESPONDER:*
+${fallback}
+
+_Fluxo esperado: Saudação -> Identificação -> Entendimento da Demanda/Dúvidas -> Direcionamento (Agendamento ou Humano)._
+_📎 Aguardando envio de PDFs/Sites adicionais, se houver._`;
+
+            // Exibir Resultado
             const outputTextArea = document.getElementById('outputText');
             outputTextArea.value = template;
-
-            // Mostrar a seção de resultados
             document.getElementById('result-section').style.display = 'block';
-
-            // Criar link direto pro WhatsApp (opcional, o cliente pode só copiar)
-            // Se você quiser que vá direto pro seu número, altere o "SEUNUMERO" abaixo. 
-            // Ex: 5511999999999
-            const encodedText = encodeURIComponent(template);
-            const wppLink = document.getElementById('whatsappLink');
-            wppLink.href = `https://wa.me/?text=${encodedText}`;
-
-            // Rolar suavemente para baixo
             document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
         });
 
+        // Copiar para área de transferência
         function copyToClipboard() {
             const outputText = document.getElementById('outputText');
-            
-            // Usando execCommand por compatibilidade com iframes
             outputText.select();
-            outputText.setSelectionRange(0, 99999); /* Para mobile */
+            outputText.setSelectionRange(0, 99999);
             
             try {
                 document.execCommand('copy');
-                
-                // Feedback visual no botão
                 const copyBtn = document.getElementById('copyBtn');
                 const originalHtml = copyBtn.innerHTML;
-                copyBtn.innerHTML = '<i class="fa-solid fa-check mr-2"></i> Copiado!';
-                copyBtn.classList.replace('whatsapp-btn', 'bg-gray-400');
+                copyBtn.innerHTML = '<i class="fa-solid fa-check mr-2"></i> Copiado com Sucesso!';
+                copyBtn.classList.replace('whatsapp-btn', 'bg-emerald-500');
                 
                 const feedbackText = document.getElementById('copyFeedback');
                 feedbackText.classList.remove('hidden');
 
-                // Voltar ao normal após 3 segundos
                 setTimeout(() => {
                     copyBtn.innerHTML = originalHtml;
-                    copyBtn.classList.replace('bg-gray-400', 'whatsapp-btn');
+                    copyBtn.classList.replace('bg-emerald-500', 'whatsapp-btn');
                     feedbackText.classList.add('hidden');
                 }, 3000);
-
             } catch (err) {
-                alert("Não foi possível copiar automaticamente. Por favor, selecione o texto e copie manualmente.");
+                alert("Erro ao copiar. Selecione manualmente.");
             }
         }
     </script>
